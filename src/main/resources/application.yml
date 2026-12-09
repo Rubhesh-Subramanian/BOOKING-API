@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: booking-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bookings}
+    username: ${DB_USER:bookings}
+    password: ${DB_PASSWORD:bookings}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway, Hibernate only checks it
+    open-in-view: false
+  flyway:
+    enabled: true
+
+app:
+  demo:
+    user-password: ${DEMO_USER_PASSWORD:password}
+    admin-password: ${DEMO_ADMIN_PASSWORD:admin}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
